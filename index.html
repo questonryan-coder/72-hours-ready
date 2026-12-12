@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>72 Hours Ready — your household emergency plan, built in minutes</title>
+<meta name="description" content="Free household emergency planner: exact water and food math for your people and pets, a generated go-bag checklist, scenario drills, a document vault list, and a printable plan. No signup.">
+<style>
+:root{--bg:#14100c;--panel:#211a13;--panel2:#2a2117;--ink:#f5ead9;--muted:#c9b69a;--amber:#f2a93b;--amber2:#ffd27a;--green:#7fc96b;--red:#e26d5a;--line:#4a3a28;--radius:16px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 520px at 50% -120px,#4a2f14 0%,var(--bg) 60%);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.5}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px 64px}
+header.hero{text-align:center;padding:44px 8px 10px}
+.kicker{letter-spacing:.28em;text-transform:uppercase;font-size:12px;color:var(--amber2);font-family:Helvetica,Arial,sans-serif}
+h1{font-size:clamp(38px,7vw,64px);margin:8px 0 6px;line-height:1.05}
+h1 .amber{color:var(--amber)}
+.sub{color:var(--muted);max-width:680px;margin:0 auto;font-size:18px}
+.lantern{width:64px;height:64px;margin:0 auto}
+.scorebar{position:sticky;top:0;z-index:20;background:rgba(20,16,12,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.scorebar .inner{max-width:1060px;margin:0 auto;padding:10px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-family:Helvetica,Arial,sans-serif}
+.score-num{font-size:26px;font-weight:700;color:var(--amber2);min-width:74px}
+.meter{flex:1;min-width:140px;height:14px;background:#3a2c1c;border-radius:8px;overflow:hidden}
+.meter>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--green));transition:width .5s}
+.score-note{color:var(--muted);font-size:14px}
+section.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin:20px 0;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+h2{margin:0 0 4px;font-size:27px}
+h2 .step{color:var(--amber);font-size:15px;letter-spacing:.2em;text-transform:uppercase;display:block;font-family:Helvetica,Arial,sans-serif}
+.lede{color:var(--muted);margin:4px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+label.field{display:block;font-family:Helvetica,Arial,sans-serif;font-size:14px;color:var(--muted)}
+label.field b{color:var(--ink);display:block;font-size:15px;margin-bottom:5px}
+input[type=number],input[type=text],input[type=tel],select{width:100%;min-height:48px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#171209;color:var(--ink);font-size:17px}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--amber)}
+.checks{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:#171209;cursor:pointer;font-family:Helvetica,Arial,sans-serif;font-size:15px;color:var(--ink)}
+.chip input{width:20px;height:20px;accent-color:var(--amber)}
+.chip:has(input:checked){border-color:var(--amber);background:#3a2a12}
+button,.btn{min-height:48px;padding:11px 20px;border-radius:12px;border:1px solid var(--amber);background:var(--amber);color:#241703;font-weight:700;font-size:16px;cursor:pointer;font-family:Helvetica,Arial,sans-serif;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button.ghost,.btn.ghost{background:transparent;color:var(--amber2)}
+button:active{transform:translateY(1px)}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+.stat{background:#171209;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.stat .big{font-size:30px;font-weight:700;color:var(--amber2);font-family:Helvetica,Arial,sans-serif}
+.stat .cap{color:var(--muted);font-size:13.5px;font-family:Helvetica,Arial,sans-serif}
+.verdict{margin-top:16px;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:#1d160d;font-size:16.5px}
+.verdict b{color:var(--amber2)}
+ul.kit{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+ul.kit li{background:#171209;border:1px solid var(--line);border-radius:12px}
+ul.kit label{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;min-height:52px;cursor:pointer;font-family:Helvetica,Arial,sans-serif;font-size:15.5px}
+ul.kit input{width:22px;height:22px;margin-top:2px;accent-color:var(--green);flex:none}
+ul.kit .why{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+ul.kit li.done{border-color:#3f5a33;opacity:.82}
+ul.kit li.done .item{text-decoration:line-through}
+.cat{font-family:Helvetica,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;font-size:12.5px;color:var(--amber2);margin:20px 0 8px}
+.drill-q{font-size:21px;margin:6px 0 4px}
+.drill-meta{font-family:Helvetica,Arial,sans-serif;color:var(--muted);font-size:14px}
+.choices{display:grid;gap:10px;margin-top:14px}
+.choices button{text-align:left;justify-content:flex-start;background:#171209;color:var(--ink);border-color:var(--line);font-weight:400;line-height:1.4}
+.choices button.right{border-color:var(--green);background:#1e2b18}
+.choices button.wrong{border-color:var(--red);background:#2e1a15}
+.feedback{margin-top:14px;padding:14px 16px;border-radius:12px;background:#1d160d;border:1px solid var(--line);display:none}
+.feedback.show{display:block}
+.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.badge{background:#171209;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;opacity:.45}
+.badge.earned{opacity:1;border-color:var(--amber)}
+.badge .medal{width:46px;height:46px;margin:0 auto 6px;border-radius:50%;border:2px solid var(--amber);display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--amber2);font-family:Helvetica,Arial,sans-serif;font-weight:700}
+.badge b{display:block;font-family:Helvetica,Arial,sans-serif;font-size:15px}
+.badge span{color:var(--muted);font-size:13px;font-family:Helvetica,Arial,sans-serif}
+.tip{background:linear-gradient(180deg,#33240f,#241a0d);border:1px solid var(--amber);border-radius:var(--radius);padding:22px;margin:20px 0;text-align:center}
+.tip h2{font-size:24px}
+.bananas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:14px 0 8px}
+.banana{min-height:52px;padding:12px 22px;border-radius:999px;background:var(--amber);color:#241703;font-weight:700;text-decoration:none;font-family:Helvetica,Arial,sans-serif;display:inline-flex;align-items:center}
+.banana:hover{background:var(--amber2)}
+.tip p{color:var(--muted);margin:6px auto;max-width:620px}
+.door{text-align:center;color:var(--muted);margin:26px 0 0;font-size:16px}
+.door a{color:var(--amber2)}
+footer{text-align:center;color:var(--muted);font-size:14px;margin-top:34px;font-family:Helvetica,Arial,sans-serif}
+.hidden{display:none!important}
+.win{border-color:var(--green)!important;background:linear-gradient(180deg,#22331b,#1a2413)!important;text-align:center}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:#f5ead9;color:#241703;padding:13px 22px;border-radius:999px;font-family:Helvetica,Arial,sans-serif;font-weight:700;transition:transform .35s;z-index:50;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+@media(max-width:560px){section.card{padding:17px}.sub{font-size:16.5px}.score-note{display:none}}
+@media print{body{background:#fff;color:#111}.scorebar,.tip,.door,footer,.row,.choices,#drillCard,#badgeCard{display:none!important}section.card{background:#fff;border-color:#999;box-shadow:none;color:#111}.lede,.stat .cap,ul.kit .why{color:#444}.stat,ul.kit li{background:#fff}h1 .amber,.stat .big,.verdict b{color:#111}.verdict{background:#fff}}
+</style>
+</head>
+<body>
+<div class="scorebar"><div class="inner">
+  <div class="score-num" id="scoreNum">0%</div>
+  <div class="meter"><i id="scoreBar"></i></div>
+  <div class="score-note" id="scoreNote">Your readiness score — pack the kit, vault the papers, run the drills.</div>
+</div></div>
+
+<div class="wrap">
+<header class="hero">
+  <svg class="lantern" viewBox="0 0 64 64" aria-hidden="true"><rect x="24" y="4" width="16" height="6" rx="2" fill="#f2a93b"/><path d="M20 14h24l4 34H16z" fill="none" stroke="#f2a93b" stroke-width="3"/><circle cx="32" cy="31" r="8" fill="#ffd27a"/><rect x="18" y="50" width="28" height="6" rx="2" fill="#f2a93b"/></svg>
+  <div class="kicker">Free household emergency planner</div>
+  <h1>72 Hours <span class="amber">Ready</span></h1>
+  <p class="sub">When the power, water, or road goes, the first three days are on you. Tell it who lives under your roof and it builds the exact plan: supply math for your people <em>and</em> your pets, a go-bag list shaped by your real risks, scenario drills, and a printable sheet for the fridge.</p>
+  <div class="row" style="justify-content:center">
+    <button id="exampleBtn" type="button">Load an example household</button>
+    <a class="btn ghost" href="#household">Start with my household</a>
+  </div>
+</header>
+
+<div class="tip" id="tipHome">
+  <h2>Feed KONG a banana</h2>
+  <div class="bananas">
+    <a class="banana" href="https://paypal.me/queston/3" target="_blank" rel="noopener">Banana $3</a>
+    <a class="banana" href="https://paypal.me/queston/5" target="_blank" rel="noopener">Banana Bunch $5</a>
+    <a class="banana" href="https://paypal.me/queston/10" target="_blank" rel="noopener">Banana Feast $10</a>
+  </div>
+  <p>Built by Queston + KONG and kept free on purpose — feed KONG a banana if it made your day.</p>
+</div>
+
+<section class="card" id="household">
+  <h2><span class="step">Step 1</span>Who's under your roof?</h2>
+  <p class="lede">Everything below recalculates live. Nothing leaves your browser — your plan saves only on this device.</p>
+  <div class="grid">
+    <label class="field"><b>Adults</b><input type="number" id="adults" min="1" max="20" value="2"></label>
+    <label class="field"><b>Kids</b><input type="number" id="kids" min="0" max="20" value="0"></label>
+    <label class="field"><b>Pets</b><input type="number" id="pets" min="0" max="20" value="1"></label>
+    <label class="field"><b>Total pet weight (lb)</b><input type="number" id="petLbs" min="0" max="600" value="45"></label>
+    <label class="field"><b>Days to cover: <span id="daysOut">3</span></b><input type="range" id="days" min="1" max="14" value="3"></label>
+    <label class="field"><b>Home type</b><select id="homeType"><option value="house">House</option><option value="apartment">Apartment</option><option value="rv">RV / mobile</option><option value="rural">Rural / off-grid-ish</option></select></label>
+  </div>
+  <p class="cat">Risks where you live</p>
+  <div class="checks" id="hazards">
+    <label class="chip"><input type="checkbox" value="heat" checked> Extreme heat</label>
+    <label class="chip"><input type="checkbox" value="outage" checked> Power outage</label>
+    <label class="chip"><input type="checkbox" value="flood"> Flash flood</label>
+    <label class="chip"><input type="checkbox" value="smoke"> Wildfire smoke</label>
+    <label class="chip"><input type="checkbox" value="cold"> Hard freeze</label>
+    <label class="chip"><input type="checkbox" value="storm"> Severe storm</label>
+  </div>
+  <p class="cat">Needs in the house</p>
+  <div class="checks" id="needs">
+    <label class="chip"><input type="checkbox" value="meds"> Daily medication</label>
+    <label class="chip"><input type="checkbox" value="fridge-meds"> Refrigerated medication</label>
+    <label class="chip"><input type="checkbox" value="infant"> Baby / formula</label>
+    <label class="chip"><input type="checkbox" value="power-device"> CPAP or powered medical device</label>
+    <label class="chip"><input type="checkbox" value="mobility"> Mobility assistance</label>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="big" id="stWater">—</div><div class="cap">gallons of water<br>(1 gal / person / day)</div></div>
+    <div class="stat"><div class="big" id="stMeals">—</div><div class="cap">shelf-stable meals<br>(3 / person / day)</div></div>
+    <div class="stat"><div class="big" id="stPetFood">—</div><div class="cap">lb of pet food<br>plus their water, counted in</div></div>
+    <div class="stat"><div class="big" id="stCash">—</div><div class="cap">small-bill cash<br>(card readers die first)</div></div>
+    <div class="stat"><div class="big" id="stBags">—</div><div class="cap">go-bags<br>(one per person + pets)</div></div>
+  </div>
+  <div class="verdict" id="verdict"></div>
+</section>
+
+<section class="card" id="kitCard">
+  <h2><span class="step">Step 2</span>Pack the kit</h2>
+  <p class="lede">Generated from your household, risks, and needs above. Check things off as they physically go in the bag — <b id="kitProgress">0 of 0 packed</b>.</p>
+  <div id="kitList"></div>
+</section>
+
+<section class="card" id="docCard">
+  <h2><span class="step">Step 3</span>Vault the papers, name the people</h2>
+  <p class="lede">Copies in a waterproof pouch in the go-bag, originals wherever they live now. <b id="docProgress">0 of 0 vaulted</b>.</p>
+  <div id="docList"></div>
+  <div class="grid" style="margin-top:18px">
+    <label class="field"><b>Meeting place if you can't get home</b><input type="text" id="meetPlace" placeholder="e.g. Library parking lot on Main"></label>
+    <label class="field"><b>Out-of-area contact (name)</b><input type="text" id="contactName" placeholder="Someone everyone can text"></label>
+    <label class="field"><b>Out-of-area contact (phone)</b><input type="tel" id="contactPhone" placeholder="555-0100"></label>
+    <label class="field"><b>Where the water shutoff is</b><input type="text" id="shutoff" placeholder="e.g. Street box by the curb"></label>
+  </div>
+</section>
+
+<section class="card" id="drillCard">
+  <h2><span class="step">Step 4</span>Run the drills</h2>
+  <p class="lede">Eight real calls, no clock. Wrong answers teach — that's the point of drilling before it's real.</p>
+  <div id="drillBox"></div>
+</section>
+
+<section class="card" id="badgeCard">
+  <h2><span class="step">Your record</span>Badges from your own work</h2>
+  <p class="lede">Earned only by what you actually pack, vault, and drill on this device. No fake counters, ever.</p>
+  <div class="badges" id="badges"></div>
+  <div class="row">
+    <button id="printBtn" type="button">Print my plan</button>
+    <button id="copyBtn" type="button" class="ghost">Copy plan as text</button>
+    <button id="resetBtn" type="button" class="ghost">Reset everything</button>
+  </div>
+</section>
+
+<section class="card win hidden" id="winCard">
+  <h2>Your household is ready.</h2>
+  <p class="lede" id="winText">Kit packed, papers vaulted, drills run. Put the printed sheet on the fridge and tell your out-of-area contact they're the contact.</p>
+  <div class="tip" style="margin:14px 0 0">
+    <h2>Feed KONG a banana</h2>
+    <div class="bananas">
+      <a class="banana" href="https://paypal.me/queston/3" target="_blank" rel="noopener">Banana $3</a>
+      <a class="banana" href="https://paypal.me/queston/5" target="_blank" rel="noopener">Banana Bunch $5</a>
+      <a class="banana" href="https://paypal.me/queston/10" target="_blank" rel="noopener">Banana Feast $10</a>
+    </div>
+    <p>Built by Queston + KONG and kept free on purpose — feed KONG a banana if it made your day.</p>
+  </div>
+</section>
+
+<p class="door">Pets are family in every plan above. When you travel, they deserve the same standard — meet the sitters at <a href="https://walknsit.com" target="_blank" rel="noopener">walknsit.com</a>.</p>
+<footer>72 Hours Ready · Free, no signup · Your plan never leaves this browser · Guidance follows standard FEMA/Ready.gov household preparedness practice — your local emergency management office is the final word for your area.</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var KEY="ready72v1";
+var state={kit:{},docs:{},drill:{done:false,score:0,answered:0},touched:false,fields:{}};
+try{var saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved)state=saved;}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2600);}
+function num(id){var v=parseFloat($(id).value);return isNaN(v)?0:v;}
+function checkedVals(box){var out=[];var els=$(box).querySelectorAll("input:checked");for(var i=0;i<els.length;i++)out.push(els[i].value);return out;}
+function has(list,v){return list.indexOf(v)>=0;}
+
+function household(){
+  return {adults:Math.max(1,num("adults")),kids:Math.max(0,num("kids")),pets:Math.max(0,num("pets")),
+    petLbs:Math.max(0,num("petLbs")),days:Math.max(1,num("days")),home:$("homeType").value,
+    hazards:checkedVals("hazards"),needs:checkedVals("needs")};
+}
+function supplies(h){
+  var people=h.adults+h.kids;
+  var petWater=h.pets>0? (h.petLbs/128)*h.days : 0; // ~1 oz per lb per day
+  var water=Math.ceil((people*h.days)+petWater);
+  var meals=people*h.days*3;
+  var petFood=h.pets>0? Math.max(1,Math.round(h.petLbs*0.02*h.days*10)/10) : 0;
+  var cash=Math.max(60,h.days*20);
+  var bags=people+(h.pets>0?1:0);
+  return {people:people,water:water,meals:meals,petFood:petFood,cash:cash,bags:bags};
+}
+
+function kitItems(h,s){
+  var items=[
+    {cat:"Water & food",id:"water",item:s.water+" gallons of water stored",why:"1 gallon per person per day, pets counted in. Rotate every 6 months."},
+    {cat:"Water & food",id:"food",item:s.meals+" shelf-stable meals (no cooking needed)",why:"Bars, pouches, canned food with a manual opener. Food you already like."},
+    {cat:"Water & food",id:"opener",item:"Manual can opener + utensils",why:"The electric one is a paperweight in an outage."},
+    {cat:"Light & power",id:"flashlights",item:"Flashlight for every person + spare batteries",why:"Headlamps win — hands stay free. Skip candles; fire risk."},
+    {cat:"Light & power",id:"powerbank",item:"Charged power bank + cables for every phone",why:"Recharge it every 3 months. A dead bank is just a brick."},
+    {cat:"Light & power",id:"radio",item:"Battery or hand-crank weather radio",why:"When cell towers are down, broadcast still talks."},
+    {cat:"Health & hygiene",id:"firstaid",item:"First-aid kit you have actually opened",why:"Bandages, antiseptic, pain relievers, tweezers, gloves."},
+    {cat:"Health & hygiene",id:"hygiene",item:"Soap, wipes, toothbrushes, toilet paper, trash bags",why:"Dignity is a supply. Trash bags double as rain ponchos."},
+    {cat:"Health & hygiene",id:"masks",item:"Dust masks (N95 if you can)",why:"Smoke, dust, and cleanup air."},
+    {cat:"Tools & safety",id:"multitool",item:"Multi-tool or wrench",why:"Shut off water and gas if lines break — know where first."},
+    {cat:"Tools & safety",id:"whistle",item:"Whistle on every bag",why:"Three blasts means help. Louder than a tired voice."},
+    {cat:"Tools & safety",id:"cash",item:"$"+s.cash+" in small bills",why:"Card readers and ATMs die in outages. Small bills, exact change."},
+    {cat:"Clothing & shelter",id:"clothes",item:"Full change of clothes + sturdy shoes per person",why:"Stored in the bag, not 'I'll grab some.' You won't."},
+    {cat:"Clothing & shelter",id:"blankets",item:"Blanket or sleeping bag per person",why:"Warmth at night, shade by day, padding always."}
+  ];
+  if(h.pets>0){
+    items.push({cat:"Pets",id:"petfood",item:s.petFood+" lb pet food + collapsible bowl",why:"Same food they eat now — a crisis is no time for a diet change."});
+    items.push({cat:"Pets",id:"petgear",item:"Leash, carrier, waste bags, a printed pet photo",why:"The photo proves ownership if you get separated. Carriers by the door."});
+    items.push({cat:"Pets",id:"petrecords",item:"Vet records + rabies proof in the pouch",why:"Shelters and hotels ask. Paper answers when phones can't."});
+  }
+  if(has(h.hazards,"heat")){
+    items.push({cat:"Your risks",id:"shade",item:"Shade plan: lightest room, sheets for windows, battery fan",why:"In extreme heat the house itself becomes the hazard by day two."});
+    items.push({cat:"Your risks",id:"electrolytes",item:"Electrolyte packets",why:"Water alone isn't enough when you're sweating through a heat outage."});
+    items.push({cat:"Your risks",id:"cooling",item:"Cooling center address written down + how you'll get there",why:"Decide now, not at 112 degrees with a dead car battery."});
+  }
+  if(has(h.hazards,"outage")){
+    items.push({cat:"Your risks",id:"fridge",item:"Fridge/freezer rule taped inside a cabinet",why:"Closed fridge keeps food ~4 hours, full freezer ~48. When in doubt, throw it out."});
+    items.push({cat:"Your risks",id:"surge",item:"One lamp left switched on",why:"It tells you the moment power returns — and unplug sensitive gear until it does."});
+  }
+  if(has(h.hazards,"flood")){
+    items.push({cat:"Your risks",id:"flooddocs",item:"Go-bags stored high, never in a basement or garage floor",why:"Six inches of moving water knocks a person down; a foot floats a car."});
+    items.push({cat:"Your risks",id:"floodroute",item:"High-ground route walked once, on foot",why:"Never drive or walk through floodwater to save time. Turn around."});
+  }
+  if(has(h.hazards,"smoke")){
+    items.push({cat:"Your risks",id:"smokeair",item:"N95s fitted + one clean-air room plan",why:"Tape and towels for door gaps; run a filter if you have power."});
+    items.push({cat:"Your risks",id:"smokeevac",item:"15-minute evacuation list on the fridge",why:"Smoke moves faster than packing. The list decides, you just grab."});
+  }
+  if(has(h.hazards,"cold")){
+    items.push({cat:"Your risks",id:"pipes",item:"Pipe plan: insulation, drip faucets, know the shutoff",why:"A burst pipe turns a freeze into a flood inside your walls."});
+    items.push({cat:"Your risks",id:"heatersafe",item:"Only indoor-rated heat, carbon-monoxide alarm tested",why:"Never a grill or generator indoors. CO kills silently every freeze."});
+  }
+  if(has(h.hazards,"storm")){
+    items.push({cat:"Your risks",id:"stormroom",item:"Interior room picked, shoes + helmets staged there",why:"Most storm injuries are feet on debris afterward. Shoes by the bed."});
+    items.push({cat:"Your risks",id:"yard",item:"Yard sweep list: anything that can fly comes in",why:"Patio furniture becomes debris at 70 mph."});
+  }
+  if(has(h.needs,"meds"))items.push({cat:"Your needs",id:"meds7",item:"7-day medication supply in the bag + list with doses",why:"Pharmacies close too. Rotate the bag supply so it never expires."});
+  if(has(h.needs,"fridge-meds"))items.push({cat:"Your needs",id:"coldpack",item:"Insulated pouch + frozen gel packs, cooler staged",why:"Know how long your medication stays safe unrefrigerated — ask your pharmacist now."});
+  if(has(h.needs,"infant"))items.push({cat:"Your needs",id:"infantkit",item:"Formula, bottles, diapers, wipes for "+h.days+" days + 1",why:"Babies don't ration. Pack the extra day."});
+  if(has(h.needs,"power-device"))items.push({cat:"Your needs",id:"devicepower",item:"Battery backup sized for your device + utility medical-priority registration",why:"Most utilities keep a medical-priority list for outages. Get on it before you need it."});
+  if(has(h.needs,"mobility"))items.push({cat:"Your needs",id:"mobilityplan",item:"Evacuation help arranged with a named neighbor",why:"A plan that needs a stranger's kindness isn't a plan. Name the person."});
+  if(h.kids>0)items.push({cat:"Kids",id:"kidcomfort",item:"Comfort item + activity per kid, in their own small bag",why:"A kid carrying their own bag is a kid who feels part of the team."});
+  if(h.home==="rv")items.push({cat:"Your home",id:"rvfuel",item:"Fuel never below half + propane checked",why:"Your home can drive away from trouble — only if it can drive."});
+  if(h.home==="apartment")items.push({cat:"Your home",id:"aptstairs",item:"Stairwell route walked, bags light enough to carry down",why:"Elevators stop in outages and fires. Test the carry now."});
+  if(h.home==="rural")items.push({cat:"Your home",id:"ruralwater",item:"Well/pump backup plan if power dies",why:"No power often means no water. Stored gallons matter double."});
+  return items;
+}
+var DOCS=[
+  {id:"ids",item:"Photo IDs for every adult",why:"Copies front and back."},
+  {id:"insurance",item:"Insurance cards + policy numbers",why:"Home/renters, auto, health."},
+  {id:"medical",item:"Medication list + allergies + doctor numbers",why:"One page, readable by a stranger."},
+  {id:"bank",item:"Bank + card phone numbers (not full card numbers)",why:"Enough to freeze accounts from any phone."},
+  {id:"property",item:"Lease or deed copy + landlord/lender number",why:"Proves where you live if you're kept out."},
+  {id:"contacts",item:"Paper contact list for the whole family",why:"Your phone's contact list dies with its battery."}
+];
+
+var DRILLS=[
+ {q:"Power's out, it's 108°F, and the house is climbing past 95 inside. First move?",choices:["Open every window for airflow","Move to the coolest room, shade windows, wet cloths on necks, sip water on a schedule","Drive around with the AC on until it comes back"],right:1,why:"Shade + the coolest room + steady water beats hot outside air. If anyone shows confusion, nausea, or stops sweating, that's heat stroke — cool them fast and get help. Know your cooling center before day two."},
+ {q:"You smell gas after a storm shakes the house. What now?",choices:["Open windows, get everyone out, call the gas company from outside","Flip lights on to find the leak","Light a candle to see the meter"],right:0,why:"No switches, no flames — sparks ignite gas. Out first, call from a neighbor's yard, and only shut the meter off if you already know how."},
+ {q:"Water is rising over the road on your way home. It looks shallow.",choices:["Ease through slowly, hazards on","Turn around and take the high route, even if it's long","Follow the truck ahead of you through"],right:1,why:"Six inches of moving water can knock you down; twelve inches floats most cars. Most flood deaths happen in vehicles. Turn around, don't drown."},
+ {q:"The fridge has been closed through a 10-hour outage. Dinner?",choices:["Everything's fine, it still feels cool","Cook it extra long to be safe","Perishables that sat above 40°F for 2+ hours get tossed"],right:2,why:"A closed fridge holds safe temps about 4 hours; a full freezer about 48. Cooking doesn't destroy every toxin. When in doubt, throw it out."},
+ {q:"Wildfire smoke is thick and officials say 'be ready to leave.' You have 15 minutes if it turns. Best use of the next 10?",choices:["Start deciding what matters most","Stage go-bags, carriers, meds and papers by the door; car fueled and facing out","Water the roof and yard"],right:1,why:"Ready means staged, not sorted. Bags by the door, pets' carriers out, car pointed at the street — leaving becomes a grab, not a project."},
+ {q:"Your phone is at 12% and towers are jammed. Family is scattered. Best contact move?",choices:["Text your out-of-area contact your status and location; everyone checks in through them","Keep redialing everyone","Post on social media and wait"],right:0,why:"Texts slip through jammed networks when calls can't. One out-of-area contact everyone texts turns chaos into a single thread."},
+ {q:"Freeze warning tonight, pipes in an outside wall. Tonight's move?",choices:["Nothing — pipes are rated for it","Drip the faucets, open cabinet doors under sinks, know your shutoff","Run a space heater in the crawlspace all night unattended"],right:1,why:"Moving water and warm room air protect pipes. Unattended heaters cause fires; and if a pipe does burst, the shutoff location is the whole game."},
+ {q:"A neighbor runs a generator in their garage 'with the door cracked.' You…",choices:["Mind your business, it's their house","Ask to plug in your fridge too","Tell them now: generators run outside, 20+ feet from windows — carbon monoxide kills through cracked doors"],right:2,why:"CO is odorless and a cracked garage door does not make it safe — it seeps into the house. Outside, far from openings, every time. This one is worth being awkward about."}
+];
+var drillIdx=0, drillScore=0, drillAnswered=false;
+
+var BADGES=[
+ {id:"plan",name:"First Plan",cap:"Set up your household",test:function(c){return state.touched;}},
+ {id:"water",name:"Water Wise",cap:"Water stored & checked",test:function(c){return !!state.kit.water;}},
+ {id:"half",name:"Kit Builder",cap:"Half the kit packed",test:function(c){return c.kitTotal>0&&c.kitDone/c.kitTotal>=0.5;}},
+ {id:"packed",name:"Fully Packed",cap:"Every kit item in",test:function(c){return c.kitTotal>0&&c.kitDone===c.kitTotal;}},
+ {id:"paper",name:"Paper Trail",cap:"All documents vaulted",test:function(c){return c.docDone===DOCS.length;}},
+ {id:"drill",name:"Drill Sergeant",cap:"Finish all 8 drills",test:function(c){return state.drill.done;}}
+];
+
+function renderChecklist(container,items,store,progressId){
+  var html="",lastCat="";
+  items.forEach(function(it){
+    if(it.cat&&it.cat!==lastCat){html+='<p class="cat">'+it.cat+"</p>";lastCat=it.cat;}
+    var done=!!store[it.id];
+    html+='<ul class="kit"><li class="'+(done?"done":"")+'"><label><input type="checkbox" data-id="'+it.id+'" '+(done?"checked":"")+'><span><span class="item">'+it.item+'</span><span class="why">'+it.why+"</span></span></label></li></ul>";
+  });
+  container.innerHTML=html;
+  var boxes=container.querySelectorAll("input[type=checkbox]");
+  for(var i=0;i<boxes.length;i++){boxes[i].addEventListener("change",function(){
+    store[this.getAttribute("data-id")]=this.checked;state.touched=true;save();render();
+  });}
+}
+
+var drillRenderedKey="";
+function renderDrill(){
+  var key=state.drill.done?"done"+state.drill.score:"q"+drillIdx;
+  if(key===drillRenderedKey)return;
+  drillRenderedKey=key;
+  var box=$("drillBox");
+  if(state.drill.done&&drillIdx>=DRILLS.length){
+    box.innerHTML='<p class="drill-q">Drills complete — '+state.drill.score+" of "+DRILLS.length+' calls right.</p><p class="lede">'+(state.drill.score>=7?"Sharp. Your household is lucky to have you on watch.":state.drill.score>=5?"Solid. Re-run the ones that surprised you in a month — that's how they stick.":"Good thing you drilled now instead of learning it live. Run it again; the answers will feel obvious the second time.")+'</p><div class="row"><button type="button" id="drillAgain">Run the drills again</button></div>';
+    $("drillAgain").addEventListener("click",function(){drillIdx=0;drillScore=0;state.drill={done:false,score:0,answered:0};save();render();});
+    return;
+  }
+  var d=DRILLS[drillIdx];
+  var html='<p class="drill-meta">Drill '+(drillIdx+1)+" of "+DRILLS.length+" · Score so far: "+drillScore+"</p>";
+  html+='<p class="drill-q">'+d.q+"</p><div class=\"choices\">";
+  d.choices.forEach(function(c,i){html+='<button type="button" data-choice="'+i+'">'+c+"</button>";});
+  html+='</div><div class="feedback" id="drillFeedback"></div>';
+  box.innerHTML=html;
+  drillAnswered=false;
+  var btns=box.querySelectorAll("[data-choice]");
+  for(var i=0;i<btns.length;i++){btns[i].addEventListener("click",function(){
+    if(drillAnswered)return;drillAnswered=true;
+    var pick=parseInt(this.getAttribute("data-choice"),10);
+    var right=pick===d.right;
+    if(right)drillScore++;
+    this.classList.add(right?"right":"wrong");
+    btns[d.right].classList.add("right");
+    var fb=$("drillFeedback");
+    fb.innerHTML="<b>"+(right?"Right call.":"Not quite.")+"</b> "+d.why+'<div class="row"><button type="button" id="drillNext">'+(drillIdx===DRILLS.length-1?"Finish drills":"Next drill")+"</button></div>";
+    fb.classList.add("show");
+    $("drillNext").addEventListener("click",function(){
+      drillIdx++;
+      if(drillIdx>=DRILLS.length){state.drill={done:true,score:drillScore,answered:DRILLS.length};save();toast("Drills complete — "+drillScore+" of "+DRILLS.length+" right");}
+      render();
+    });
+  });}
+}
+
+function render(){
+  var h=household(),s=supplies(h);
+  $("daysOut").textContent=h.days;
+  $("stWater").textContent=s.water;
+  $("stMeals").textContent=s.meals;
+  $("stPetFood").textContent=h.pets>0?s.petFood:"0";
+  $("stCash").textContent="$"+s.cash;
+  $("stBags").textContent=s.bags;
+  var who=s.people+(s.people===1?" person":" people")+(h.pets>0?" and "+h.pets+(h.pets===1?" pet":" pets"):"");
+  $("verdict").innerHTML="For <b>"+who+"</b> over <b>"+h.days+(h.days===1?" day":" days")+"</b>: store <b>"+s.water+" gallons</b> of water and <b>"+s.meals+" meals</b>"+(h.pets>0?", plus <b>"+s.petFood+" lb</b> of pet food":"")+". That's roughly <b>"+Math.ceil(s.water/5)+" five-gallon jugs</b> — a closet corner, not a bunker. Pack it once, rotate it twice a year, and the first three days of anything are handled.";
+  var items=kitItems(h,s);
+  renderChecklist($("kitList"),items,state.kit);
+  renderChecklist($("docList"),DOCS.map(function(d){return {id:d.id,item:d.item,why:d.why};}),state.docs);
+  var kitDone=items.filter(function(it){return state.kit[it.id];}).length;
+  var docDone=DOCS.filter(function(d){return state.docs[d.id];}).length;
+  $("kitProgress").textContent=kitDone+" of "+items.length+" packed";
+  $("docProgress").textContent=docDone+" of "+DOCS.length+" vaulted";
+  var drillPart=state.drill.done?1:0;
+  var score=Math.round(100*(0.55*(items.length?kitDone/items.length:0)+0.25*(docDone/DOCS.length)+0.20*drillPart));
+  $("scoreNum").textContent=score+"%";
+  $("scoreBar").style.width=score+"%";
+  $("scoreNote").textContent=score>=100?"Fully ready. Print it, fridge it, tell your contact.":score>=70?"Nearly there — finish the kit and the papers.":score>=35?"Real progress. Keep packing down the list.":"Your readiness score — pack the kit, vault the papers, run the drills.";
+  var ctx={kitDone:kitDone,kitTotal:items.length,docDone:docDone};
+  $("badges").innerHTML=BADGES.map(function(b){
+    var earned=b.test(ctx);
+    return '<div class="badge'+(earned?" earned":"")+'"><div class="medal">'+(earned?"★":"·")+"</div><b>"+b.name+"</b><span>"+b.cap+"</span></div>";
+  }).join("");
+  $("winCard").classList.toggle("hidden",score<100);
+  renderDrill();
+  // persist plain fields
+  ["adults","kids","pets","petLbs","days","homeType","meetPlace","contactName","contactPhone","shutoff"].forEach(function(id){state.fields[id]=$(id).value;});
+  state.fields.hazards=h.hazards;state.fields.needs=h.needs;save();
+}
+
+function restore(){
+  var f=state.fields||{};
+  ["adults","kids","pets","petLbs","days","homeType","meetPlace","contactName","contactPhone","shutoff"].forEach(function(id){
+    if(f[id]!==undefined&&f[id]!=="")$(id).value=f[id];
+  });
+  [["hazards",f.hazards],["needs",f.needs]].forEach(function(pair){
+    if(!pair[1])return;
+    var els=$(pair[0]).querySelectorAll("input");
+    for(var i=0;i<els.length;i++)els[i].checked=pair[1].indexOf(els[i].value)>=0;
+  });
+  if(state.drill.done)drillIdx=DRILLS.length;
+}
+
+["adults","kids","pets","petLbs","days","homeType","meetPlace","contactName","contactPhone","shutoff"].forEach(function(id){
+  $(id).addEventListener("input",function(){state.touched=true;render();});
+  $(id).addEventListener("change",function(){state.touched=true;render();});
+});
+["hazards","needs"].forEach(function(box){
+  var els=$(box).querySelectorAll("input");
+  for(var i=0;i<els.length;i++)els[i].addEventListener("change",function(){state.touched=true;render();});
+});
+
+$("exampleBtn").addEventListener("click",function(){
+  $("adults").value=2;$("kids").value=1;$("pets").value=2;$("petLbs").value=70;$("days").value=3;$("homeType").value="house";
+  var hz=$("hazards").querySelectorAll("input");for(var i=0;i<hz.length;i++)hz[i].checked=(hz[i].value==="heat"||hz[i].value==="outage"||hz[i].value==="smoke");
+  var nd=$("needs").querySelectorAll("input");for(var j=0;j<nd.length;j++)nd[j].checked=(nd[j].value==="meds");
+  $("meetPlace").value="Library parking lot on Main";$("contactName").value="Aunt Rosa (out of state)";$("shutoff").value="Street box by the curb";
+  state.touched=true;render();toast("Example household loaded — 2 adults, 1 kid, 2 pets");
+  document.getElementById("household").scrollIntoView({behavior:"smooth"});
+});
+$("printBtn").addEventListener("click",function(){window.print();});
+$("copyBtn").addEventListener("click",function(){
+  var h=household(),s=supplies(h);
+  var items=kitItems(h,s);
+  var packed=items.filter(function(it){return state.kit[it.id];}).length;
+  var text="72 HOURS READY — HOUSEHOLD PLAN\n"+
+    "People: "+s.people+" · Pets: "+h.pets+" · Days covered: "+h.days+"\n"+
+    "Water: "+s.water+" gallons · Meals: "+s.meals+(h.pets>0?" · Pet food: "+s.petFood+" lb":"")+" · Cash: $"+s.cash+" small bills · Go-bags: "+s.bags+"\n"+
+    "Kit packed: "+packed+" of "+items.length+"\n"+
+    "Meeting place: "+($("meetPlace").value||"(not set)")+"\n"+
+    "Out-of-area contact: "+($("contactName").value||"(not set)")+" "+($("contactPhone").value||"")+"\n"+
+    "Water shutoff: "+($("shutoff").value||"(not set)")+"\n"+
+    "Made free at 72 Hours Ready.";
+  function done(){toast("Plan copied — paste it anywhere");}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){toast("Copy blocked by the browser — use Print instead");});}
+  else toast("Copy not available here — use Print instead");
+});
+$("resetBtn").addEventListener("click",function(){
+  state={kit:{},docs:{},drill:{done:false,score:0,answered:0},touched:false,fields:{}};
+  drillIdx=0;drillScore=0;drillRenderedKey="";save();
+  $("adults").value=2;$("kids").value=0;$("pets").value=1;$("petLbs").value=45;$("days").value=3;
+  $("meetPlace").value="";$("contactName").value="";$("contactPhone").value="";$("shutoff").value="";
+  render();toast("Reset — fresh plan, fresh start");
+});
+
+restore();
+render();
+</script>
+</body>
+</html>
